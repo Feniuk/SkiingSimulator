@@ -18,11 +18,13 @@ public class KeyboardEnter implements AutoCloseable {
         originalAttributes = terminal.enterRawMode();
     }
 
+    // reading inputs every 100 msc
     public int readKey() throws IOException {
         return terminal.reader().read(100);
     }
 
     @Override
+    // closing terminal
     public void close() throws IOException {
         terminal.setAttributes(originalAttributes);
         terminal.close();
