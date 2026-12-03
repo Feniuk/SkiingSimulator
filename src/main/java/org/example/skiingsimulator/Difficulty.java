@@ -15,7 +15,7 @@ public enum Difficulty {
         this.starBonusPoints = starBonusPoints;
     }
 
-    public int getSpeedKmh() {
+    public int getSpeed() {
         return speedKmh;
     }
 
