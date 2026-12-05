@@ -10,8 +10,8 @@ public class Game {
     private static final int METRES_PER_ROW = 25;
     private static final long NANOS_PER_SECOND = 1_000_000_000L;
     private static final int PLAYER_ROW = 8;
+    private static final int SLOPE_LENGTH = 2000;
     private double distanceTraveled;
-    private double distAccumulator;
 
     public Game(Difficulty difficulty) {
         this.difficulty = difficulty;
@@ -19,7 +19,6 @@ public class Game {
         this.mountain = new Mountain(difficulty);
         this.rend = new Render();
         this.distanceTraveled = 0;
-        this.distAccumulator = 0;
     }
 
     public void start() throws IOException {
@@ -74,16 +73,17 @@ public class Game {
 
     private void updateMountain (double seconds) {
         double speedMs = difficulty.getSpeed() / 3.6;
-        double distance = speedMs * seconds;
+        double prevDist = distanceTraveled;
+        distanceTraveled = Math.min(SLOPE_LENGTH, distanceTraveled + speedMs * seconds);
 
-        distanceTraveled += distance;
-        distAccumulator += distance;
+        int previousRows = (int) (prevDist / METRES_PER_ROW);
+        int currentRows = (int) (prevDist / METRES_PER_ROW);
 
-        while (distanceTraveled >= METRES_PER_ROW) {
+        for (int i = previousRows; i < currentRows; i++) {
             mountain.scroll();
-            distanceTraveled -= METRES_PER_ROW;
         }
-        int totalDistance = (int) distAccumulator;
+
+        int totalDistance = (int) distanceTraveled;
         int additionalDistance = totalDistance - mountain.getDistanceTravelled();
         mountain.addDistance(additionalDistance);
     }

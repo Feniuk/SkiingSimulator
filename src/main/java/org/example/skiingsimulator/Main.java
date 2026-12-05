@@ -14,18 +14,15 @@ public class Main {
                 System.out.println("1. Start Game");
                 System.out.println("2. Exit");
                 System.out.println("==================================");
-                System.out.print("Select an option: ");
 
-                int choice = scanner.nextInt();
+                int choice = readChoice(scanner, "Select an option: ", 1, 2);
                 switch (choice) {
                     case 1:
                         selectDificulty(scanner);
                     case 2:
-                        running = false;
-                        System.out.println("\nGoodbye!");
-                        break;
                     case -1:
                         running = false;
+                        System.out.println("\nGoodbye!");
                         break;
                 }
             }
@@ -45,9 +42,7 @@ public class Main {
 
         System.out.println("==================================");
 
-        System.out.print("Select difficulty: ");
-
-        int choice = scanner.nextInt();
+        int choice = readChoice(scanner, "Select difficulty: ", 1, 4);
         Difficulty difficulty;
 
         switch (choice) {
@@ -61,9 +56,9 @@ public class Main {
                 difficulty = Difficulty.HARD;
                 break;
             case 4:
+            case -1:
                 return;
             default:
-                System.out.println("Invalid option");
                 return;
         }
         try {
