@@ -4,8 +4,7 @@ public class Render {
     private static final int PLAYER_ROW = 8;
 
     public void render(Mountain mount, Player p, Difficulty difficulty) {
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
+        clearScreen();
 
         System.out.println("==================================");
         System.out.println("          SKIING SIMULATOR");
@@ -35,5 +34,31 @@ public class Render {
         System.out.println("+---+---+---+---+---+");
         System.out.println();
         System.out.println("Controls: A - Left | D - Right");
+    }
+
+    public void showResults(String result, Player p, Mountain mount) {
+        clearScreen();
+        System.out.println("==================================");
+        System.out.println("           GAME RESULTS");
+        System.out.println("==================================");
+
+        System.out.println();
+
+        System.out.println(result);
+
+        System.out.println();
+        System.out.println("Final Score: " + p.getScore());
+        System.out.println("Distance: " + mount.getDistanceTravelled() + " / 3000 m");
+        System.out.println("Remaining Health: " + p.getHealth());
+
+        System.out.println();
+        System.out.println("==================================");
+        System.out.println("          GAME OVER");
+        System.out.println("==================================");
+    }
+
+    public void clearScreen() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
 }

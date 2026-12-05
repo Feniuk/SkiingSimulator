@@ -82,6 +82,16 @@ public class Mountain {
         updateGrid();
     }
 
+    public void collisionHandle(Player p, int playerRow) {
+        for (int i = objects.size() - 1; i >= 0; i--) {
+            MountainObject obj = objects.get(i);
+            if (obj.getRow() == playerRow && obj.getColumn() == p.getPosition()) {
+                obj.interact(p);
+                objects.remove(i);
+            }
+        }
+    }
+
     private void updateGrid() {
         for (char[] row : grid) {
             Arrays.fill(row, ' ');
