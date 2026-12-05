@@ -88,6 +88,7 @@ public class Mountain {
             if (obj.getRow() == playerRow && obj.getColumn() == p.getPosition()) {
                 obj.interact(p);
                 objects.remove(i);
+                updateGrid();
             }
         }
     }

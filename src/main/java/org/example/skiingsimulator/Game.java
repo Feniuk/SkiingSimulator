@@ -11,7 +11,7 @@ public class Game {
     private static final long NANOS_PER_SECOND = 1_000_000_000L;
     private static final int PLAYER_ROW = 8;
     private double distanceTraveled;
-    private long distAccumulator;
+    private double distAccumulator;
 
     public Game(Difficulty difficulty) {
         this.difficulty = difficulty;
