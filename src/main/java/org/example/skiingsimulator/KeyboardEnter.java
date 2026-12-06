@@ -20,7 +20,7 @@ public class KeyboardEnter implements AutoCloseable {
 
     // reading inputs every 100 msc
     public int readKey() throws IOException {
-        return terminal.reader().read(1000);
+        return terminal.reader().read(50);
     }
 
     @Override

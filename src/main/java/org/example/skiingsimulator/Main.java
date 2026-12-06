@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         try (Scanner scanner = new Scanner(System.in)) {
             boolean running = true;
             while (running) {
@@ -30,7 +30,7 @@ public class Main {
         }
     }
 
-    public static void selectDificulty(Scanner scanner) {
+    public static void selectDificulty(Scanner scanner) throws InterruptedException {
         System.out.println();
         System.out.println("==================================");
         System.out.println("        SELECT DIFFICULTY");

@@ -9,7 +9,7 @@ import java.util.Random;
 public class Mountain {
     private static final int ROWS = 10;
     private static final int COLUMNS = 5;
-    public static final int SLOPE_LENGTH = 250;
+    public static final int SLOPE_LENGTH = 400;
     private static final int STAR_CHANCE = 5;
 
     private final char[][] grid;
