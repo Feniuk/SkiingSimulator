@@ -34,13 +34,14 @@ Run in IntelliJ IDEA
    
 Controls
 Key   Action
-A   Move left
-D   Move right
-Q   Quit the current game
+- A   Move left
+- D   Move right
+- Q   Quit the current game
+- 
 Difficulty Levels
-Easy: 20 km/h ; obstacle appearance 30% 
-Medium: 40 km/h ; obstacle appearance 35%
-Hard: 60 km/h ; obstacle appearance 45%
+- Easy: 20 km/h ; obstacle appearance 30% 
+- Medium: 40 km/h ; obstacle appearance 35%
+- Hard: 60 km/h ; obstacle appearance 45%
 A tree -> reduces health by 20 points. A rock -> reduces health by 35 points. Collecting a bonus increases the score depending on the difficulty level.
 
 Project Structure
