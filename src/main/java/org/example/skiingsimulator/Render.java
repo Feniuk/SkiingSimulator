@@ -1,3 +1,4 @@
+
 package org.example.skiingsimulator;
 
 public class Render {
@@ -18,37 +19,58 @@ public class Render {
 
         char[][] grid = mount.getGrid();
 
-        // drawing the mountain
         for (int row = 0; row < grid.length; row++) {
-            System.out.print("+---+---+---+---+---+");
+            System.out.print("+-----+-----+-----+-----+-----+");
             System.out.println();
+            System.out.print("|");
+
             for (int column = 0; column < grid[row].length; column++) {
-                char symbol = grid[row][column];
+                char cell = grid[row][column];
+                String symbol;
                 if (row == PLAYER_ROW && column == p.getPosition()) {
-                    symbol = 'S';
+                    symbol = "⛷️";
+                } else {
+                    switch (cell) {
+                        case 'T':
+                            symbol = "🎄";
+                            break;
+                        case 'R':
+                            symbol = "🪨";
+                            break;
+                        case '*':
+                            symbol = "💫";
+                            break;
+                        default:
+                            symbol = " ";
+                            break;
+                    }
                 }
-                System.out.print("| " + symbol + " ");
+
+                if (symbol.length() > 1) {
+                    System.out.print("  " + symbol + " |");
+                } else {
+                    System.out.print("   " + symbol + " |");
+                }
             }
-            System.out.println("|");
+            System.out.println();
         }
-        System.out.println("+---+---+---+---+---+");
+
+        System.out.println("+-----+-----+-----+-----+-----+");
         System.out.println();
         System.out.println("Controls: A - Left | D - Right");
     }
 
     public void showResults(String result, Player p, Mountain mount) {
         clearScreen();
+
         System.out.println("==================================");
         System.out.println("           GAME RESULTS");
         System.out.println("==================================");
-
         System.out.println();
-
         System.out.println(result);
-
         System.out.println();
         System.out.println("Final Score: " + p.getScore());
-        System.out.println("Distance: " + mount.getDistanceTravelled() + " / 3000 m");
+        System.out.println("Distance: " + mount.getDistanceTravelled() + " / " + Mountain.SLOPE_LENGTH + " m");
         System.out.println("Remaining Health: " + p.getHealth());
 
         System.out.println();

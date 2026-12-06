@@ -59,7 +59,7 @@ public class Game {
                 mountain.collisionHandle(player, PLAYER_ROW);
 
                 if (player.getHealth() <= 0) {
-                    result = "You deied!";
+                    result = "You died!";
                     running = false;
                 } else if (mountain.isFinished()) {
                     result = "Finish! GAME OVER!";

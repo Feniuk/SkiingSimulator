@@ -19,6 +19,7 @@ public class Main {
                 switch (choice) {
                     case 1:
                         selectDificulty(scanner);
+                        break;
                     case 2:
                     case -1:
                         running = false;
