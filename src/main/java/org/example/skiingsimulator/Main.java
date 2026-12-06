@@ -76,10 +76,10 @@ public class Main {
                 return -1;
             }
 
-            String imput = scanner.nextLine();
+            String imput = scanner.nextLine().trim();
             try {
                 int choice = Integer.parseInt(imput);
-                if (choice <= min && choice >= max) {
+                if (choice >= min && choice <= max) {
                     return choice;
                 }
                 System.out.println("Please choose a number between " + min + " and " + max + ".");

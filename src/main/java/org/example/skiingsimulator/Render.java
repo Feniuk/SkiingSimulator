@@ -11,7 +11,7 @@ public class Render {
         System.out.println("==================================");
         System.out.println("Health: " + p.getHealth());
         System.out.println("Score: " + p.getScore());
-        System.out.println("Distance: " + mount.getDistanceTravelled() + " / 3000 m");
+        System.out.println("Distance: " + mount.getDistanceTravelled() + " / " + Mountain.SLOPE_LENGTH + " m");
         System.out.println("Speed: " + difficulty.getSpeed() + " km/h");
         System.out.println();
         System.out.println("             MOUNTAIN");

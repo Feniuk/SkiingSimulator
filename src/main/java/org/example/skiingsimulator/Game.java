@@ -10,7 +10,6 @@ public class Game {
     private static final int METRES_PER_ROW = 25;
     private static final long NANOS_PER_SECOND = 1_000_000_000L;
     private static final int PLAYER_ROW = 8;
-    private static final int SLOPE_LENGTH = 2000;
     private double distanceTraveled;
 
     public Game(Difficulty difficulty) {
@@ -74,10 +73,10 @@ public class Game {
     private void updateMountain (double seconds) {
         double speedMs = difficulty.getSpeed() / 3.6;
         double prevDist = distanceTraveled;
-        distanceTraveled = Math.min(SLOPE_LENGTH, distanceTraveled + speedMs * seconds);
+        distanceTraveled = Math.min(Mountain.SLOPE_LENGTH, distanceTraveled + speedMs * seconds);
 
         int previousRows = (int) (prevDist / METRES_PER_ROW);
-        int currentRows = (int) (prevDist / METRES_PER_ROW);
+        int currentRows = (int) (distanceTraveled / METRES_PER_ROW);
 
         for (int i = previousRows; i < currentRows; i++) {
             mountain.scroll();
