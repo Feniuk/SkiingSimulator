@@ -7,7 +7,7 @@ public class Game {
     private final Mountain mountain;
     private final Difficulty difficulty;
     private final Render rend;
-    private static final int METRES_PER_ROW = 25;
+    private static final int METRES_PER_ROW = 10;
     private static final long NANOS_PER_SECOND = 1_000_000_000L;
     private static final int PLAYER_ROW = 8;
     private double distanceTraveled;
